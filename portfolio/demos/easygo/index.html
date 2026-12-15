@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EasyGo 輕鬆訂票｜課堂互動展示</title>
+<meta name="description" content="以超商付款為核心的 EasyGo 訂票流程互動原型。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%86%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"><script src="main.js" defer></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="#start">EasyGo<span>®</span></a><a href="../../index.html">回作品集 ↗</a></header>
+<main>
+<p class="demo-note">互動原型 · 非真實訂票、付款或驗票服務</p>
+<nav aria-label="訂票進度"><ol class="steps"><li class="current" aria-current="step">行程</li><li>班次</li><li>確認</li><li>付款</li></ol></nav>
+<section class="screen" id="start" aria-labelledby="start-title">
+ <p class="eyebrow">LET’S GO, EASY.</p><h1 id="start-title">下一站，<br>輕鬆出發。</h1><p class="lead">讓沒有信用卡的人，也能完成訂票。</p>
+ <form id="journey-form" class="panel">
+  <div class="panel-heading"><h2>規劃你的旅程</h2><span class="pill">單程車票</span></div>
+  <div class="station-row"><label>出發站<select id="from"><option>臺北</option><option>臺中</option><option>嘉義</option><option selected>臺南</option><option>高雄</option><option>屏東</option></select></label><button class="swap" type="button" id="swap" aria-label="交換出發站與抵達站">⇄</button><label>抵達站<select id="to"><option>臺北</option><option>臺中</option><option>嘉義</option><option>臺南</option><option selected>高雄</option><option>屏東</option></select></label></div>
+  <label>出發日期<input id="travel-date" type="date" required></label><p class="error" id="journey-error" role="alert"></p><button class="primary" type="submit">查詢車次 <span>→</span></button>
+ </form>
+ <p class="caption">先保留車票，再用熟悉的方式完成付款。</p>
+ <details class="scenarios"><summary>課堂展示情境</summary><button type="button" data-next="empty">模擬查無班次</button><p>班次、票價與付款資訊皆為操作示意。</p></details>
+</section>
+<section class="screen" id="results" hidden tabindex="-1" aria-labelledby="results-title">
+ <button class="back" type="button" data-next="start">← 修改行程</button><p class="eyebrow">CHOOSE YOUR TRAIN</p><h2 class="page-title" id="results-title">選擇你的班次</h2><p class="route-summary"></p>
+ <div class="train-card"><div><span class="pill">自強 111 · 示意班次</span><div class="times"><strong>09:18</strong><span>— 40 分鐘 —</span><strong>09:58</strong></div></div><div class="train-bottom"><span>成人 1 位 · NT$106</span><button class="small-button" type="button" data-next="confirm">選擇班次 →</button></div></div>
+ <div class="train-card"><div><span class="pill">自強 123 · 示意班次</span><div class="times"><strong>10:20</strong><span>— 40 分鐘 —</span><strong>11:00</strong></div></div><div class="train-bottom"><span>成人 1 位 · NT$106</span><button class="small-button" type="button" data-next="confirm">選擇班次 →</button></div></div>
+ <p class="caption">此頁練習選取互動，不提供即時時刻或餘票。</p>
+</section>
+<section class="screen" id="confirm" hidden tabindex="-1" aria-labelledby="confirm-title">
+ <button class="back" type="button" data-next="results">← 返回班次</button><p class="eyebrow">ONE LAST CHECK</p><h2 class="page-title" id="confirm-title">確認這趟旅程</h2><div class="panel"><p class="route-summary"></p><h3 class="selected-train">自強 111</h3><p class="selected-time">09:18 → 09:58</p><hr><dl><div><dt>乘客</dt><dd>成人 1 位</dd></div><div><dt>示意票價</dt><dd class="amount">NT$106</dd></div></dl><button class="primary" type="button" data-next="payment">選擇付款方式 →</button></div>
+</section>
+<section class="screen" id="payment" hidden tabindex="-1" aria-labelledby="payment-title">
+ <button class="back" type="button" data-next="confirm">← 返回確認</button><p class="eyebrow">PAY YOUR WAY</p><h2 class="page-title" id="payment-title">付款，由你決定。</h2><p class="lead">沒有信用卡？到超商用現金，也能輕鬆出發。</p>
+ <button class="payment-choice recommended" type="button" data-pay="超商付款"><span class="choice-icon">▣</span><span><strong>超商付款</strong><small>取得付款代碼，持現金至超商繳費。</small></span><b>→</b></button>
+ <button class="payment-choice" type="button" data-pay="車站付款"><span class="choice-icon">⌂</span><span><strong>車站付款</strong><small>預留訂單，再至車站完成付款。</small></span><b>→</b></button>
+ <button class="payment-choice" type="button" data-pay="親友代付"><span class="choice-icon">♡</span><span><strong>親友代付</strong><small>用訂單資訊請親友協助付款。</small></span><b>→</b></button>
+ <button class="payment-choice" type="button" data-pay="信用卡／行動支付"><span class="choice-icon">▤</span><span><strong>信用卡／行動支付</strong><small>展示既有線上付款的替代入口。</small></span><b>→</b></button>
+</section>
+<section class="screen" id="pending" hidden tabindex="-1" aria-labelledby="pending-title">
+ <button class="back" type="button" data-next="payment">← 更換付款方式</button><p class="eyebrow">YOUR SEAT IS ON HOLD</p><h2 class="page-title" id="pending-title">車票先幫你保留。</h2><div class="panel"><span class="pill status-pill">待付款 · 課堂模擬</span><p class="route-summary"></p><dl><div><dt>付款方式</dt><dd id="pay-name">超商付款</dd></div><div><dt>示意金額</dt><dd class="amount">NT$106</dd></div><div><dt>繳費期限</dt><dd id="deadline"></dd></div></dl><div class="demo-code" aria-label="示意付款代碼，無法實際使用"><small>DEMO · 無效付款代碼</small><strong>EASY-2026-0106</strong></div><p id="pay-help">請將付款代碼交給超商店員，完成現金付款。</p><button class="primary" id="simulate-pay" type="button" data-next="success">模擬完成付款 →</button><button class="text-button" type="button" data-next="failed">模擬付款失敗</button></div>
+</section>
+<section class="screen" id="success" hidden tabindex="-1" aria-labelledby="success-title">
+ <div class="result-icon" aria-hidden="true">✓</div><p class="eyebrow">READY TO GO</p><h2 class="page-title" id="success-title">付款成功，<br>旅程就緒。</h2><p class="lead">這是一筆成功狀態的流程模擬。</p><div class="panel"><p class="route-summary"></p><p>付款狀態：<strong>模擬已付款</strong></p><button class="primary" type="button" data-next="ticket">查看示意電子車票 →</button></div>
+</section>
+<section class="screen" id="ticket" hidden tabindex="-1" aria-labelledby="ticket-title">
+ <p class="eyebrow">YOUR DEMO TICKET</p><h2 class="page-title" id="ticket-title">把下一站，<br>放進口袋。</h2><div class="ticket"><div class="ticket-head"><strong>EasyGo</strong><span>DEMO ONLY</span></div><p class="route-summary"></p><h3 class="selected-train">自強 111</h3><p class="selected-time">09:18 → 09:58</p><dl><div><dt>示意座位</dt><dd>3 車 12 號</dd></div><div><dt>乘客</dt><dd>成人 1 位</dd></div></dl><div class="demo-code"><small>非有效車票 · 無法乘車</small><strong>DEMO-EASYGO</strong></div></div><button class="primary" type="button" data-next="start">重新開始示範 ↺</button>
+</section>
+<section class="screen" id="empty" hidden tabindex="-1" aria-labelledby="empty-title"><div class="result-icon" aria-hidden="true">⌕</div><h2 class="page-title" id="empty-title">目前沒有找到班次</h2><p class="lead">這是查無班次的展示情境，請調整條件重試。</p><button class="primary" type="button" data-next="start">返回修改行程</button></section>
+<section class="screen" id="failed" hidden tabindex="-1" aria-labelledby="failed-title"><div class="result-icon" aria-hidden="true">!</div><h2 class="page-title" id="failed-title">付款暫時未完成</h2><p class="lead">這是付款失敗的展示情境。你的行程仍保留，可以重新嘗試。</p><button class="primary" type="button" data-next="pending">重新嘗試</button><button class="text-button" type="button" data-next="payment">更換付款方式</button></section>
+</main><footer>EasyGo · 高宇辰 UI/UX 課堂專案<br>展示版依原型重新實作 · AI 協作製作</footer>
+</body></html>
