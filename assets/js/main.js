@@ -7,14 +7,14 @@ copyBtn.addEventListener('click', async () => {
   clearTimeout(resetTimer);
   try {
     await navigator.clipboard.writeText(location.href);
-    copyBtn.textContent = '�w�ƻs�A�K�� LINE �ݬ�';
-    copyStatus.textContent = '���}�w�ƻs��ŶKï';
+    copyBtn.textContent = '已複製，貼到 LINE 看看';
+    copyStatus.textContent = '網址已複製到剪貼簿';
   } catch {
-    copyBtn.textContent = '�ƻs���ѡA�бq���}�C�ƻs';
-    copyStatus.textContent = '�п���s�������}�C�A��ʽƻs���}�C';
+    copyBtn.textContent = '複製失敗，請從網址列複製';
+    copyStatus.textContent = '請選取瀏覽器網址列，手動複製網址。';
   }
   resetTimer = setTimeout(() => {
-    copyBtn.textContent = '�ƻs�o�Ӻ��}';
+    copyBtn.textContent = '複製這個網址';
     copyStatus.textContent = '';
   }, 2000);
 });
