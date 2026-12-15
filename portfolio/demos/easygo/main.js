@@ -21,6 +21,7 @@ function showScreen(id) {
   if(id!=='start') screen.focus({preventScroll:true});
   window.scrollTo({top:0,behavior:'auto'});
 }
+document.querySelector('.brand').addEventListener('click',event=>{event.preventDefault();showScreen('start');});
 document.getElementById('journey-form').addEventListener('submit',event=>{
   event.preventDefault();
   const error=document.getElementById('journey-error');
